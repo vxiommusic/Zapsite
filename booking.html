@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на консультацию - Zapside Ink</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#D4AF37',
+                        accent: '#1a1a1a'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-button {
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.5s ease-in-out;
+        }
+        .gold-glow:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+        .gold-accent {
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-primary text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-primary bg-opacity-90 backdrop-filter backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-white">ЗЭПСАЙД ИНК</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="index.html" class="text-white px-3 py-2 rounded-md text-sm font-medium">ГЛАВНАЯ</a>
+                        <a href="index.html#artists" class="text-white px-3 py-2 rounded-md text-sm font-medium">МАСТЕРА</a>
+                        <a href="index.html#gallery" class="text-white px-3 py-2 rounded-md text-sm font-medium">ПОРТФОЛИО</a>
+                        <a href="index.html#services" class="text-white px-3 py-2 rounded-md text-sm font-medium">УСЛУГИ</a>
+                        <a href="index.html#contact" class="text-white px-3 py-2 rounded-md text-sm font-medium">КОНТАКТЫ</a>
+                        <a href="booking.html" class="gold-button gold-glow text-black px-6 py-2 rounded-full text-sm font-medium transition duration-300">ЗАПИСАТЬСЯ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Section -->
+    <section class="pt-32 pb-20 min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">ЗАПИСЬ НА <span class="gold-accent">КОНСУЛЬТАЦИЮ</span></h1>
+                <p class="text-xl text-gray-300">Заполните форму ниже, и мы свяжемся с вами для подтверждения записи</p>
+            </div>
+
+            <div class="bg-accent rounded-2xl p-8 md:p-12">
+                <form id="bookingForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium mb-2">Полное Имя *</label>
+                            <input type="text" id="fullName" name="fullName" required 
+                                class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium mb-2">Телефон *</label>
+                            <input type="tel" id="phone" name="phone" required 
+                                class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">Email *</label>
+                            <input type="email" id="email" name="email" required 
+                                class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none">
+                        </div>
+                        <div>
+                            <label for="preferredArtist" class="block text-sm font-medium mb-2">Предпочитаемый художник</label>
+                            <select id="preferredArtist" name="preferredArtist" 
+                                class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none">
+                                <option value="">Без предпочтений</option>
+                                <option value="Макс">Макс (Черно-серые)</option>
+                                <option value="Люси">Люси (Тонкие линии)</option>
+                                <option value="Дрю">Дрю (Японские)</option>
+                                <option value="Джейми">Джейми (Цветные)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="tattooStyle" class="block text-sm font-medium mb-2">Стиль татуировки</label>
+                        <select id="tattooStyle" name="tattooStyle" 
+                            class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none">
+                            <option value="">Не выбрано</option>
+                            <option value="Черно-серые">Черно-серые</option>
+                            <option value="Цветные">Цветные</option>
+                            <option value="Минимализм">Минимализм</option>
+                            <option value="Традиционные">Традиционные</option>
+                            <option value="Японские">Японские</option>
+                            <option value="Геометрия">Геометрия</option>
+                            <option value="Олдскул">Олдскул</option>
+                            <option value="Фотореализм">Фотореализм</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="placement" class="block text-sm font-medium mb-2">Расположение на теле</label>
+                        <input type="text" id="placement" name="placement" 
+                        class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none" 
+                        placeholder="Например: предплечье, спина, грудь">
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="size" class="block text-sm font-medium mb-2">Размер татуировки</label>
+                        <select id="size" name="size" 
+                            class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none">
+                            <option value="">Не выбрано</option>
+                            <option value="Маленькая">Маленькая (до 10 см)</option>
+                            <option value="Средняя">Средняя (10-20 см)</option>
+                            <option value="Крупная">Крупная (20-30 см)</option>
+                            <option value="Очень крупная">Очень крупная (30+ см)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-8">
+                        <label for="description" class="block text-sm font-medium mb-2">Опишите вашу идею татуировки *</label>
+                        <textarea id="description" name="description" rows="4" required 
+                            class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none" 
+                            placeholder="Расскажите подробно о вашей идее, прикрепите ссылки на референсы..."></textarea>
+                    </div>
+
+                    <div class="mb-8">
+                        <label for="preferredDate" class="block text-sm font-medium mb-2">Предпочтительная дата консультации</label>
+                        <input type="date" id="preferredDate" name="preferredDate" 
+                            class="w-full px-4 py-3 rounded-lg bg-primary border border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary outline-none">
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="flex items-start">
+                            <input type="checkbox" id="terms" name="terms" required 
+                                class="mt-1 mr-3 rounded bg-primary border-gray-600 focus:border-secondary focus:ring-2 focus:ring-secondary">
+                            <span class="text-sm text-gray-300">Я согласен с условиями обработки персональных данных и политикой конфиденциальности</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full gold-button gold-glow text-black px-8 py-4 rounded-full text-lg font-bold transition duration-300 hover:shadow-2xl">
+                            ОТПРАВИТЬ ЗАЯВКУ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-accent py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-300">&copy; 2023 Zapside Ink. Все права защищены.</p>
+                <div class="mt-4">
+                    <a href="index.html" class="text-secondary hover:text-white">Вернуться на главную</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('preferredDate').min = today;
+            
+            // Form submission
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple form validation
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                if (!data.terms) {
+                    alert('Пожалуйста, примите условия обработки данных');
+                    return;
+                }
+                
+                // Here you would typically send the data to your server
+                alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
