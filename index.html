@@ -47,84 +47,24 @@
             50% { transform: translateY(-10px); }
             100% { transform: translateY(0px); }
         }
-        
-        /* Golden Drop Animation */
+        /* Golden Glow Animation */
         .golden-drop {
             position: relative;
             overflow: hidden;
+            animation: goldenGlow 3s ease-in-out infinite;
         }
         
-        .golden-drop::before {
-            content: '';
-            position: absolute;
-            top: -100%;
-            left: 50%;
-            width: 20px;
-            height: 20px;
-            background: radial-gradient(circle, #FFD700, #D4AF37);
-            border-radius: 50%;
-            animation: dropFall 4s ease-in-out infinite;
-        }
-        
-        .golden-drop::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 100px;
-            height: 100px;
-            background: radial-gradient(circle, transparent 30%, #D4AF37 70%);
-            opacity: 0;
-            animation: splashEffect 4s ease-in-out infinite;
-        }
-        
-        @keyframes dropFall {
-            0% {
-                top: -100%;
-                transform: translateX(-50%) scale(1);
-                opacity: 1;
+        @keyframes goldenGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
             }
-            20% {
-                top: 50%;
-                transform: translateX(-50%) scale(1.2);
-            }
-            25% {
-                top: 100%;
-                transform: translateX(-50%) scale(0.8);
-                opacity: 0.8;
-            }
-            30% {
-                top: 100%;
-                transform: translateX(-50%) scale(0);
-                opacity: 0;
-            }
-            100% {
-                top: 100%;
-                transform: translateX(-50%) scale(0);
-                opacity: 0;
+            50% {
+                box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+                text-shadow: 0 0 20px rgba(212, 175, 55, 1);
             }
         }
-        
-        @keyframes splashEffect {
-            25% {
-                opacity: 0;
-                transform: translateX(-50%) scale(0.5);
-            }
-            30% {
-                opacity: 0.8;
-                transform: translateX(-50%) scale(1);
-            }
-            40% {
-                opacity: 0;
-                transform: translateX(-50%) scale(1.5);
-            }
-            100% {
-                opacity: 0;
-                transform: translateX(-50%) scale(2);
-            }
-        }
-        
-        .gold-glow {
+.gold-glow {
             box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
             transition: all 0.5s ease-in-out;
         }
@@ -546,17 +486,6 @@
             delay: 1000,
             easing: 'easeOutQuad'
         });
-
-        // Golden drop animation for logo
-        const logo = document.querySelector('.golden-drop');
-        setInterval(() => {
-            anime({
-                targets: logo,
-                scale: [1, 1.05, 1],
-            duration: 2000,
-            easing: 'easeInOutSine'
-            });
-        }, 4000);
 </script>
 </body>
 </html>
