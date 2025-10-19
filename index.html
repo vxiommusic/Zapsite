@@ -47,7 +47,87 @@
             50% { transform: translateY(-15px); }
             100% { transform: translateY(0px); }
         }
+        
+        /* Gold texture and effects */
+        .gold-texture {
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
+            background-size: 200% 200%;
+            animation: goldShimmer 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gold-texture::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: goldSparkle 2s ease-in-out infinite;
+        }
+        
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .gold-glow:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+        }
+        
+        @keyframes goldShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes goldSparkle {
+            0%, 100% { transform: translateX(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .gold-accent {
+            color: #D4AF37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            animation: goldPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes goldPulse {
+            0%, 100% { 
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            }
+            50% { 
+                text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+            }
+        }
+        
+        .gold-button {
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
+            background-size: 200% 200%;
+            animation: goldShimmer 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gold-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: goldSweep 3s ease-in-out infinite;
+        }
+        
+        @keyframes goldSweep {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
     </style>
+</style>
 </head>
 <body class="bg-primary text-white font-sans">
     <!-- Navigation -->
@@ -55,7 +135,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex-shrink-0 flex items-center">
-                <span class="text-2xl font-bold text-secondary">ZAPSIDE INK</span>
+                <span class="text-2xl font-bold gold-accent gold-texture px-4 py-2 rounded-lg">ZAPSIDE INK</span>
 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-center space-x-8">
@@ -64,7 +144,7 @@
                         <a href="#gallery" class="nav-link-hover text-white px-3 py-2 rounded-md text-sm font-medium">ГАЛЕРЕЯ</a>
                         <a href="#services" class="nav-link-hover text-white px-3 py-2 rounded-md text-sm font-medium">УСЛУГИ</a>
                         <a href="#contact" class="nav-link-hover text-white px-3 py-2 rounded-md text-sm font-medium">КОНТАКТЫ</a>
-        <a href="#" class="bg-secondary hover:bg-opacity-90 text-black px-6 py-2 rounded-full text-sm font-medium transition duration-300">ЗАПИСАТЬСЯ</a>
+        <a href="#" class="gold-button gold-glow text-black px-6 py-2 rounded-full text-sm font-medium transition duration-300">ЗАПИСАТЬСЯ</a>
 </div>
 </div>
                 <div class="-mr-2 flex md:hidden">
@@ -80,11 +160,11 @@
     <div id="hero" class="hero-section">
         <div class="absolute inset-0 bg-black opacity-60 z-10"></div>
         <div class="absolute inset-0 z-20 flex flex-col justify-center items-center text-center px-4">
-            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">ПРЕМИУМ ТАТУ <span class="text-secondary">ОПЫТ</span></h1>
-            <p class="text-xl md:text-2xl max-w-3xl mb-10">Где искусство встречается с кожей в Zapside Ink. Индивидуальные дизайны, которые рассказывают вашу историю.</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">ПРЕМИУМ ТАТУ <span class="gold-accent gold-texture px-4 py-2 rounded-lg">ОПЫТ</span></h1>
+<p class="text-xl md:text-2xl max-w-3xl mb-10">Где искусство встречается с кожей в Zapside Ink. Индивидуальные дизайны, которые рассказывают вашу историю.</p>
             <div class="flex flex-col sm:flex-row gap-4">
-            <a href="#" class="bg-secondary hover:bg-opacity-90 text-black px-8 py-4 rounded-full text-lg font-medium transition duration-300">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ</a>
-            <a href="#gallery" class="border-2 border-secondary hover:bg-secondary hover:text-black text-secondary px-8 py-4 rounded-full text-lg font-medium transition duration-300">СМОТРЕТЬ ГАЛЕРЕЮ</a>
+            <a href="#" class="gold-button gold-glow text-black px-8 py-4 rounded-full text-lg font-medium transition duration-300">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ</a>
+            <a href="#gallery" class="border-2 border-secondary hover:bg-secondary hover:text-black gold-accent px-8 py-4 rounded-full text-lg font-medium transition duration-300">СМОТРЕТЬ ГАЛЕРЕЮ</a>
 </div>
 </div>
         <div class="absolute inset-0 z-0" id="vanta-bg"></div>
@@ -94,8 +174,8 @@
     <section id="artists" class="py-20 bg-accent">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4">НАШИ <span class="text-secondary">ХУДОЖНИКИ</span></h2>
-                <p class="text-xl max-w-2xl mx-auto">Познакомьтесь с нашей талантливой командой профессиональных тату-мастеров, каждый со своим уникальным стилем и опытом.</p>
+                <h2 class="text-4xl font-bold mb-4">НАШИ <span class="gold-accent gold-texture px-4 py-2 rounded-lg">ХУДОЖНИКИ</span></h2>
+<p class="text-xl max-w-2xl mx-auto">Познакомьтесь с нашей талантливой командой профессиональных тату-мастеров, каждый со своим уникальным стилем и опытом.</p>
             </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Artist 1 -->
@@ -106,8 +186,8 @@
                         <p class="text-gray-300 mb-4">Специалист по черно-серым тату</p>
                         <p class="text-gray-400">10+ лет опыта в фотореализме и портретных татуировках.</p>
 <div class="flex space-x-2 mt-4">
-                        <a href="#" class="text-secondary hover:text-white"><i data-feather="instagram"></i></a>
-                        <a href="#" class="text-secondary hover:text-white"><i data-feather="twitter"></i></a>
+                        <a href="#" class="gold-accent hover:text-white"><i data-feather="instagram"></i></a>
+                        <a href="#" class="gold-accent hover:text-white"><i data-feather="twitter"></i></a>
 </div>
                     </div>
                 </div>
@@ -119,9 +199,9 @@
                         <p class="text-gray-300 mb-4">Художник по тонким линиям</p>
                         <p class="text-gray-400">Специализируется на деликатных, сложных дизайнах и минималистичных тату.</p>
 <div class="flex space-x-2 mt-4">
-                            <a href="#" class="text-secondary hover:text-white"><i data-feather="instagram"></i></a>
-                            <a href="#" class="text-secondary hover:text-white"><i data-feather="twitter"></i></a>
-                        </div>
+                            <a href="#" class="gold-accent hover:text-white"><i data-feather="instagram"></i></a>
+                            <a href="#" class="gold-accent hover:text-white"><i data-feather="twitter"></i></a>
+</div>
                     </div>
                 </div>
                 <!-- Artist 3 -->
@@ -132,9 +212,9 @@
                         <p class="text-gray-300 mb-4">Японская традиция</p>
                         <p class="text-gray-400">Эксперт по традиционным японским иредзуми и крупным работам.</p>
 <div class="flex space-x-2 mt-4">
-                            <a href="#" class="text-secondary hover:text-white"><i data-feather="instagram"></i></a>
-                            <a href="#" class="text-secondary hover:text-white"><i data-feather="twitter"></i></a>
-                        </div>
+                            <a href="#" class="gold-accent hover:text-white"><i data-feather="instagram"></i></a>
+                            <a href="#" class="gold-accent hover:text-white"><i data-feather="twitter"></i></a>
+</div>
                     </div>
                 </div>
                 <!-- Artist 4 -->
@@ -145,9 +225,9 @@
                         <p class="text-gray-300 mb-4">Специалист по цветным тату</p>
                         <p class="text-gray-400">Яркая цветная работа с акцентом на нео-традиционные стили.</p>
 <div class="flex space-x-2 mt-4">
-                            <a href="#" class="text-secondary hover:text-white"><i data-feather="instagram"></i></a>
-                            <a href="#" class="text-secondary hover:text-white"><i data-feather="twitter"></i></a>
-                        </div>
+                            <a href="#" class="gold-accent hover:text-white"><i data-feather="instagram"></i></a>
+                            <a href="#" class="gold-accent hover:text-white"><i data-feather="twitter"></i></a>
+</div>
                     </div>
                 </div>
             </div>
@@ -158,8 +238,8 @@
     <section id="gallery" class="py-20 bg-primary">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4">НАШИ <span class="text-secondary">РАБОТЫ</span></h2>
-                <p class="text-xl max-w-2xl mx-auto">Исследуйте наше портфолио индивидуальных дизайнов тату, созданных нашими талантливыми художниками.</p>
+                <h2 class="text-4xl font-bold mb-4">НАШИ <span class="gold-accent gold-texture px-4 py-2 rounded-lg">РАБОТЫ</span></h2>
+<p class="text-xl max-w-2xl mx-auto">Исследуйте наше портфолио индивидуальных дизайнов тату, созданных нашими талантливыми художниками.</p>
             </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Gallery Items -->
@@ -171,7 +251,7 @@
                 <div class="overflow-hidden rounded-xl h-80 bg-cover bg-center hover:scale-105 transition duration-500" style="background-image: url('http://static.photos/abstract/640x360/6');"></div>
             </div>
             <div class="text-center mt-12">
-                <a href="#" class="inline-flex items-center text-secondary hover:text-white text-lg font-medium">
+                <a href="#" class="inline-flex items-center gold-accent hover:text-white text-lg font-medium">
                     БОЛЬШЕ В ИНСТАГРАМ
                     <i data-feather="arrow-right" class="ml-2"></i>
                 </a>
@@ -183,13 +263,13 @@
     <section id="services" class="py-20 bg-accent">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4">НАШИ <span class="text-secondary">УСЛУГИ</span></h2>
-                <p class="text-xl max-w-2xl mx-auto">От индивидуальных дизайнов до перекрытия старых тату - мы предлагаем широкий спектр услуг.</p>
+                <h2 class="text-4xl font-bold mb-4">НАШИ <span class="gold-accent gold-texture px-4 py-2 rounded-lg">УСЛУГИ</span></h2>
+<p class="text-xl max-w-2xl mx-auto">От индивидуальных дизайнов до перекрытия старых тату - мы предлагаем широкий спектр услуг.</p>
             </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Service 1 -->
                 <div class="bg-primary rounded-xl p-8 text-center">
-                    <div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                    <div class="w-20 h-20 gold-button gold-glow rounded-full flex items-center justify-center mx-auto mb-6">
                         <i data-feather="pen-tool" class="w-8 h-8 text-black"></i>
                     </div>
 <h3 class="text-2xl font-bold mb-4">ИНДИВИДУАЛЬНЫЕ ДИЗАЙНЫ</h3>
@@ -197,7 +277,7 @@
 </div>
                 <!-- Service 2 -->
                 <div class="bg-primary rounded-xl p-8 text-center">
-                    <div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                    <div class="w-20 h-20 gold-button gold-glow rounded-full flex items-center justify-center mx-auto mb-6">
                         <i data-feather="refresh-cw" class="w-8 h-8 text-black"></i>
                     </div>
 <h3 class="text-2xl font-bold mb-4">ПЕРЕКРЫТИЕ ТАТУ</h3>
@@ -205,7 +285,7 @@
 </div>
                 <!-- Service 3 -->
                 <div class="bg-primary rounded-xl p-8 text-center">
-                    <div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                    <div class="w-20 h-20 gold-button gold-glow rounded-full flex items-center justify-center mx-auto mb-6">
                         <i data-feather="edit-3" class="w-8 h-8 text-black"></i>
                     </div>
 <h3 class="text-2xl font-bold mb-4">ОБНОВЛЕНИЕ ТАТУ</h3>
@@ -220,40 +300,40 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <h2 class="text-4xl font-bold mb-6">СВЯЖИТЕСЬ С <span class="text-secondary">НАМИ</span></h2>
-                    <p class="text-gray-300 mb-8 text-lg">Готовы начать ваше тату-путешествие? Свяжитесь с нами, чтобы записаться на консультацию или задать вопросы.</p>
+                <h2 class="text-4xl font-bold mb-6">СВЯЖИТЕСЬ С <span class="gold-accent gold-texture px-4 py-2 rounded-lg">НАМИ</span></h2>
+<p class="text-gray-300 mb-8 text-lg">Готовы начать ваше тату-путешествие? Свяжитесь с нами, чтобы записаться на консультацию или задать вопросы.</p>
 <div class="space-y-4">
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-secondary flex items-center justify-center">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full gold-button gold-glow flex items-center justify-center">
                                 <i data-feather="map-pin" class="w-5 h-5 text-black"></i>
-                            </div>
+</div>
 <div class="ml-4">
                                 <h3 class="text-lg font-medium">АДРЕС СТУДИИ</h3>
                                 <p class="text-gray-400">ул. Татуировок, 123, Арт-район<br>Город, 12345</p>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-secondary flex items-center justify-center">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full gold-button gold-glow flex items-center justify-center">
                                 <i data-feather="phone" class="w-5 h-5 text-black"></i>
-                            </div>
+</div>
 <div class="ml-4">
                                 <h3 class="text-lg font-medium">ТЕЛЕФОН</h3>
                                 <p class="text-gray-400">+7 (555) 123-4567</p>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-secondary flex items-center justify-center">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full gold-button gold-glow flex items-center justify-center">
                                 <i data-feather="mail" class="w-5 h-5 text-black"></i>
-                            </div>
+</div>
 <div class="ml-4">
                                 <h3 class="text-lg font-medium">EMAIL</h3>
                                 <p class="text-gray-400">info@zapsideink.com</p>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-secondary flex items-center justify-center">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full gold-button gold-glow flex items-center justify-center">
                                 <i data-feather="clock" class="w-5 h-5 text-black"></i>
-                            </div>
+</div>
 <div class="ml-4">
                                 <h3 class="text-lg font-medium">ЧАСЫ РАБОТЫ</h3>
                                 <p class="text-gray-400">Вторник - Суббота: 11:00 - 19:00<br>Воскресенье & Понедельник: Закрыто</p>
@@ -262,7 +342,7 @@
 </div>
                 </div>
                 <div class="bg-accent rounded-xl p-8">
-                    <h3 class="text-2xl font-bold mb-6">ЗАПИСАТЬСЯ НА <span class="text-secondary">КОНСУЛЬТАЦИЮ</span></h3>
+                    <h3 class="text-2xl font-bold mb-6">ЗАПИСАТЬСЯ НА <span class="gold-accent gold-texture px-4 py-2 rounded-lg">КОНСУЛЬТАЦИЮ</span></h3>
 <form>
                         <div class="grid grid-cols-1 gap-6">
                             <div>
@@ -292,7 +372,7 @@
 <textarea id="message" rows="4" class="mt-1 block w-full rounded-md bg-primary border-gray-600 shadow-sm focus:border-secondary focus:ring-secondary text-white p-3 border"></textarea>
                             </div>
                             <div>
-                            <button type="submit" class="w-full bg-secondary hover:bg-opacity-90 text-black px-6 py-3 rounded-md text-lg font-medium transition duration-300">ОТПРАВИТЬ ЗАПРОС</button>
+                            <button type="submit" class="w-full gold-button gold-glow text-black px-6 py-3 rounded-md text-lg font-medium transition duration-300">ОТПРАВИТЬ ЗАПРОС</button>
 </div>
                         </div>
                     </form>
@@ -309,10 +389,10 @@
                     <h3 class="text-xl font-bold mb-4">ZAPSIDE INK</h3>
                     <p class="text-gray-300">Премиум студия татуировки, специализирующаяся на индивидуальных дизайнах и исключительном мастерстве.</p>
 <div class="flex space-x-4 mt-6">
-                        <a href="#" class="text-gray-300 hover:text-secondary"><i data-feather="instagram"></i></a>
-                        <a href="#" class="text-gray-300 hover:text-secondary"><i data-feather="facebook"></i></a>
-                        <a href="#" class="text-gray-300 hover:text-secondary"><i data-feather="twitter"></i></a>
-                    </div>
+                        <a href="#" class="gold-accent hover:text-white"><i data-feather="instagram"></i></a>
+                        <a href="#" class="gold-accent hover:text-white"><i data-feather="facebook"></i></a>
+                        <a href="#" class="gold-accent hover:text-white"><i data-feather="twitter"></i></a>
+</div>
                 </div>
                 <div>
                     <h3 class="text-lg font-bold mb-4">БЫСТРЫЕ ССЫЛКИ</h3>
@@ -338,10 +418,10 @@
                     <p class="text-gray-300 mb-4">Подпишитесь, чтобы получать обновления о доступности художников и специальных мероприятиях.</p>
                     <form class="flex">
                         <input type="email" placeholder="Ваш email" class="rounded-l-md bg-primary border-gray-600 px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-secondary w-full">
-                        <button type="submit" class="bg-secondary hover:bg-opacity-80 text-white px-4 py-2 rounded-r-md">
+                        <button type="submit" class="gold-button gold-glow text-black px-4 py-2 rounded-r-md">
                             <i data-feather="send"></i>
                         </button>
-                    </form>
+</form>
 </div>
             </div>
             <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
