@@ -47,20 +47,12 @@
             50% { transform: translateY(-10px); }
             100% { transform: translateY(0px); }
         }
-        /* Golden Glow Animation */
+        /* Golden Background */
         .golden-drop {
             position: relative;
-            overflow: hidden;
-            animation: goldenGlow 3s ease-in-out infinite;
-        }
-        
-        @keyframes goldenGlow {
-            0%, 100% {
-                text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
-            }
-            50% {
-                text-shadow: 0 0 20px rgba(212, 175, 55, 1);
-            }
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 .gold-glow {
             box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
@@ -70,51 +62,15 @@
         .gold-glow:hover {
             box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
         }
-        
         .gold-accent {
-            color: #D4AF37;
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-            animation: goldPulse 3s ease-in-out infinite;
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        
-        @keyframes goldPulse {
-            0%, 100% { 
-                text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-            }
-            50% { 
-                text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-            }
-        }
-        
         .gold-button {
             background: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37);
-            background-size: 200% 200%;
-            animation: goldShimmer 3s ease-in-out infinite;
-            position: relative;
-            overflow: hidden;
         }
-        
-        .gold-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            animation: goldSweep 4s ease-in-out infinite;
-        }
-        
-        @keyframes goldShimmer {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        
-        @keyframes goldSweep {
-            0% { left: -100%; }
-            50%, 100% { left: 100%; }
-        }
-    </style>
+</style>
 </style>
 </head>
 <body class="bg-primary text-white font-sans">
@@ -457,32 +413,6 @@
                     });
                 });
             });
-        });
-        // Animation on scroll
-        anime({
-            targets: '.hero-section h1',
-            translateY: [-30, 0],
-            opacity: [0, 1],
-            duration: 2000,
-            easing: 'easeOutQuad'
-        });
-
-        anime({
-            targets: '.hero-section p',
-            translateY: [30, 0],
-            opacity: [0, 1],
-            duration: 2000,
-            delay: 500,
-            easing: 'easeOutQuad'
-        });
-
-        anime({
-            targets: '.hero-section a',
-            translateY: [30, 0],
-            opacity: [0, 1],
-            duration: 2000,
-            delay: 1000,
-            easing: 'easeOutQuad'
         });
 </script>
 </body>
